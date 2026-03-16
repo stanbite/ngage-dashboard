@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N-GAGE AI Operator Dashboard</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    
+    <!-- Background Effects -->
+    <div class="bg-glow blob-1"></div>
+    <div class="bg-glow blob-2"></div>
+    <div class="bg-glow blob-3"></div>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="ph-fill ph-intersect"></i>
+                    </div>
+                    <span class="brand-name">N-GAGE <span class="badge">AI</span></span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active">
+                        <a href="#" class="nav-link">
+                            <i class="ph ph-squares-four"></i>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="ph ph-robot"></i>
+                            <span>AI Agents</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="ph ph-chats-circle"></i>
+                            <span>Live Sessions</span>
+                            <span class="nav-badge">12</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="ph ph-chart-line-up"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="ph ph-git-branch"></i>
+                            <span>Workflows</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="nav-section-title">System</div>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="ph ph-database"></i>
+                            <span>Knowledge Base</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="ph ph-gear"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=1d1f2e&color=00f2fe" alt="User Profile">
+                    <div class="user-info">
+                        <span class="user-name">Administrator</span>
+                        <span class="user-role">Super Admin</span>
+                    </div>
+                    <button class="icon-btn"><i class="ph ph-sign-out"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+            <!-- Top Header -->
+            <header class="top-header glass-panel">
+                <div class="search-container">
+                    <i class="ph ph-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="Search agents, sessions, or knowledge base..." class="search-input">
+                    <div class="search-shortcut">⌘ K</div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="system-status">
+                        <div class="status-indicator">
+                            <span class="pulse"></span>
+                        </div>
+                        <span class="status-text">Operator Node Active</span>
+                    </div>
+                    
+                    <button class="icon-btn notification-btn">
+                        <i class="ph ph-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-scroll">
+                <div class="dashboard-header">
+                    <div class="welcome-text">
+                        <h1>Operator Overview</h1>
+                        <p>Real-time insights and AI agent performance.</p>
+                    </div>
+                    <div class="date-filter glass-panel">
+                        <button class="filter-btn active">Today</button>
+                        <button class="filter-btn">7D</button>
+                        <button class="filter-btn">30D</button>
+                        <button class="filter-btn icon"><i class="ph ph-calendar-blank"></i></button>
+                    </div>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <div class="metric-icon primary"><i class="ph ph-chats-circle"></i></div>
+                            <span class="trend positive"><i class="ph ph-trend-up"></i> +14.2%</span>
+                        </div>
+                        <div class="metric-content">
+                            <h3>Total Resolutions</h3>
+                            <div class="metric-value" id="val-resolutions">14,284</div>
+                        </div>
+                        <div class="metric-chart line-chart-sm"></div>
+                    </div>
+
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <div class="metric-icon accent"><i class="ph ph-clock"></i></div>
+                            <span class="trend positive"><i class="ph ph-trend-down"></i> -1.5s</span>
+                        </div>
+                        <div class="metric-content">
+                            <h3>Avg. Response Time</h3>
+                            <div class="metric-value" id="val-response">1.8s</div>
+                        </div>
+                        <div class="metric-chart bar-chart-sm"></div>
+                    </div>
+
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <div class="metric-icon success"><i class="ph ph-target"></i></div>
+                            <span class="trend positive"><i class="ph ph-trend-up"></i> +2.1%</span>
+                        </div>
+                        <div class="metric-content">
+                            <h3>AI Accuracy Score</h3>
+                            <div class="metric-value">98.4%</div>
+                        </div>
+                        <div class="metric-progress">
+                            <div class="progress-bar" style="width: 98.4%"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <div class="metric-icon warning"><i class="ph ph-robot"></i></div>
+                            <span class="status-badge">Optimize</span>
+                        </div>
+                        <div class="metric-content">
+                            <h3>Active Agents</h3>
+                            <div class="metric-value" id="val-agents">34</div>
+                        </div>
+                        <div class="agent-avatars">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Layout Grid -->
+                <div class="main-grid">
+                    <!-- Chart Section -->
+                    <div class="chart-section glass-panel">
+                        <div class="section-header">
+                            <h2>Interaction Volume</h2>
+                            <button class="icon-btn"><i class="ph ph-dots-three"></i></button>
+                        </div>
+                        <div class="chart-container" id="mainChart">
+                            <!-- Custom CSS Bar Chart for WOW effect -->
+                            <div class="css-chart">
+                                <!-- Bars populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Feed Section -->
+                    <div class="feed-section glass-panel">
+                        <div class="section-header">
+                            <h2>Live AI Operator Feed</h2>
+                            <div class="live-badge">Live</div>
+                        </div>
+                        <div class="feed-container" id="liveFeed">
+                            <!-- Feed Items Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Grid -->
+                <div class="bottom-grid">
+                    <div class="agents-status-section glass-panel">
+                        <div class="section-header">
+                            <h2>Active Workflows</h2>
+                            <button class="text-btn">View All</button>
+                        </div>
+                        <div class="workflows-list">
+                            <!-- Workflows populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="system-health glass-panel">
+                        <div class="section-header">
+                            <h2>System Health</h2>
+                        </div>
+                        <div class="health-metrics">
+                            <div class="health-circular">
+                                <svg viewBox="0 0 36 36" class="circular-chart primary">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="20.35" class="percentage">85%</text>
+                                </svg>
+                                <span>CPU Load</span>
+                            </div>
+                            <div class="health-circular">
+                                <svg viewBox="0 0 36 36" class="circular-chart accent">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle" stroke-dasharray="62, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="20.35" class="percentage">62%</text>
+                                </svg>
+                                <span>Memory</span>
+                            </div>
+                            <div class="health-circular">
+                                <svg viewBox="0 0 36 36" class="circular-chart success">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle" stroke-dasharray="99, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="20.35" class="percentage">99%</text>
+                                </svg>
+                                <span>Network</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

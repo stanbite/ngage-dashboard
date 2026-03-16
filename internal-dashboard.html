@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N-GAGE | Internal Operator Management</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root {
+            --bg-base: #06070a;
+            --bg-surface: rgba(18, 20, 29, 0.65);
+            --bg-surface-hover: rgba(26, 29, 41, 0.85);
+            --bg-surface-solid: #12141d;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --border-light: rgba(255, 255, 255, 0.1);
+            
+            --primary: #00f2fe;
+            --primary-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --primary-glow: rgba(0, 242, 254, 0.3);
+            
+            --accent: #b76cff;
+            --accent-glow: rgba(183, 108, 255, 0.3);
+            
+            --success: #00e676;
+            --warning: #ffea00;
+            --danger: #f23a59;
+            --neutral: #8b92a5;
+            
+            --text-main: #ffffff;
+            --text-muted: #8b92a5;
+            
+            --font-head: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --glass-blur: blur(20px);
+            
+            --transition-fast: all 0.2s ease;
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-body);
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-head {
+            font-family: var(--font-head);
+            font-weight: 500;
+        }
+
+        /* Background Effects */
+        .bg-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .blob-1 { top: -100px; left: -100px; width: 600px; height: 600px; background: var(--primary-glow); }
+        .blob-2 { bottom: -150px; right: 10%; width: 700px; height: 700px; background: rgba(183, 108, 255, 0.2); animation-delay: -5s; }
+        .blob-3 { top: 40%; left: 30%; width: 500px; height: 500px; background: rgba(79, 172, 254, 0.15); animation-delay: -10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        /* Base Glass Effect */
+        .glass-panel {
+            background: var(--bg-surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Layout */
+        .app-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Header */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            position: sticky;
+            top: 24px;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 11px;
+            background: rgba(255,255,255,0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-profile img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--border-light);
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            display: none; /* hidden on mobile header */
+        }
+
+        .user-name { font-size: 14px; font-weight: 600; }
+        .user-role { font-size: 12px; color: var(--text-muted); }
+
+        /* Dashboard Overview */
+        .dashboard-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .stat-icon.primary { background: rgba(0, 242, 254, 0.1); color: var(--primary); border: 1px solid rgba(0, 242, 254, 0.2); }
+        .stat-icon.accent { background: rgba(183, 108, 255, 0.1); color: var(--accent); border: 1px solid rgba(183, 108, 255, 0.2); }
+        .stat-icon.success { background: rgba(0, 230, 118, 0.1); color: var(--success); border: 1px solid rgba(0, 230, 118, 0.2); }
+
+        .stat-content h3 { font-size: 14px; color: var(--text-muted); margin-bottom: 4px; }
+        .stat-content .value { font-size: 32px; font-weight: 700; color: var(--text-main); }
+
+        /* Operator Grid */
+        .section-title {
+            font-size: 24px;
+            margin: 16px 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title i { color: var(--primary); }
+
+        .operator-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        /* Operator Card */
+        .operator-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: var(--radius-xl);
+        }
+
+        .op-header {
+            padding: 24px 32px;
+            background: rgba(255,255,255,0.02);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .op-profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .op-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(0,0,0,0.4));
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        .op-status-dot {
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            width: 16px;
+            height: 16px;
+            background: var(--success);
+            border: 2px solid var(--bg-surface-solid);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--success);
+        }
+        .op-status-dot.busy { background: var(--warning); box-shadow: 0 0 10px var(--warning); }
+
+        .op-info h3 { font-size: 24px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;}
+        .op-role { font-size: 15px; color: var(--primary); font-weight: 500; margin-bottom: 12px;}
+
+        .op-tools {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tool-badge {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-light);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tool-badge i { font-size: 14px; }
+
+        .op-metrics {
+            display: flex;
+            gap: 24px;
+        }
+
+        .op-metric {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .op-metric-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;}
+        .op-metric-value { font-size: 28px; font-weight: 700; font-family: var(--font-head); }
+        .op-metric-value.excellent { color: var(--success); text-shadow: 0 0 15px rgba(0,230,118,0.3); }
+        .op-metric-value.good { color: var(--primary); text-shadow: 0 0 15px rgba(0,242,254,0.3); }
+        .op-metric-value.fair { color: var(--warning); text-shadow: 0 0 15px rgba(255,234,0,0.3); }
+
+        /* Projects Table */
+        .op-projects {
+            padding: 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 800px;
+        }
+
+        th {
+            padding: 16px 32px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 20px 32px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        /* Project Cells */
+        .project-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .project-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+        
+        .status-done {
+            background: rgba(0, 230, 118, 0.1);
+            color: var(--success);
+            border-color: rgba(0, 230, 118, 0.2);
+        }
+        .status-progress {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--primary);
+            border-color: rgba(0, 242, 254, 0.2);
+        }
+        .status-not-started {
+            background: rgba(139, 146, 165, 0.1);
+            color: var(--neutral);
+            border-color: rgba(139, 146, 165, 0.2);
+        }
+
+        /* Turnaround Time Cells */
+        .time-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .time-label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .time-value {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .time-value.overdue { color: var(--danger); }
+        .time-value.pending { color: var(--neutral); }
+
+        /* Duration Bar */
+        .duration-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 3px;
+            margin-top: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .duration-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        .duration-fill.done { background: var(--success); }
+
+        /* Media Queries */
+        @media (min-width: 768px) {
+            .user-info { display: flex; }
+        }
+
+        @media (max-width: 1024px) {
+            .op-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .op-metrics {
+                width: 100%;
+                justify-content: flex-start;
+                border-top: 1px solid var(--border-color);
+                padding-top: 20px;
+            }
+            .op-metric {
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-glow blob-1"></div>
+    <div class="bg-glow blob-2"></div>
+    <div class="bg-glow blob-3"></div>
+
+    <div class="app-container">
+        <!-- Top Header -->
+        <header class="top-header glass-panel">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="ph-fill ph-intersect"></i>
+                </div>
+                <div class="brand-name font-head">
+                    N-GAGE <span class="badge">Internal Management</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="user-profile">
+                    <div class="user-info" style="align-items: flex-end;">
+                        <span class="user-name">Director of AI Ops</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Director+Ops&background=1d1f2e&color=00f2fe" alt="Profile">
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Overview Stats -->
+        <div class="dashboard-overview">
+            <div class="stat-card glass-panel">
+                <div class="stat-icon primary"><i class="ph ph-users"></i></div>
+                <div class="stat-content">
+                    <h3>Total AI Operators</h3>
+                    <div class="value">3</div>
+                </div>
+            </div>
+            <div class="stat-card glass-panel">
+                <div class="stat-icon accent"><i class="ph ph-briefcase"></i></div>
+                <div class="stat-content">
+                    <h3>Active Projects</h3>
+                    <div class="value">8</div>
+                </div>
+            </div>
+            <div class="stat-card glass-panel">
+                <div class="stat-icon success"><i class="ph ph-check-circle"></i></div>
+                <div class="stat-content">
+                    <h3>Avg. Turnaround</h3>
+                    <div class="value">2.4 days</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="ph ph-robot"></i> Operator Roster</h2>
+
+        <!-- Operators Grid -->
+        <div class="operator-grid">
+            
+            <!-- Operator 1 -->
+            <div class="operator-card glass-panel">
+                <div class="op-header">
+                    <div class="op-profile">
+                        <div class="op-avatar">
+                            <i class="ph ph-brain"></i>
+                            <div class="op-status-dot"></div>
+                        </div>
+                        <div class="op-info">
+                            <h3 class="font-head">Nexus-7 <i class="ph-fill ph-check-circle" style="color:var(--success); font-size:18px;"></i></h3>
+                            <div class="op-role">Logic & Data Processing Specilist</div>
+                            <div class="op-tools">
+                                <span class="tool-badge"><i class="ph ph-file-py"></i> Python</span>
+                                <span class="tool-badge"><i class="ph ph-database"></i> SQL / Pandas</span>
+                                <span class="tool-badge"><i class="ph ph-chart-line"></i> PowerBI Integrator</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="op-metrics">
+                        <div class="op-metric">
+                            <span class="op-metric-label">Completion Rate</span>
+                            <span class="op-metric-value excellent">98%</span>
+                        </div>
+                        <div class="op-metric">
+                            <span class="op-metric-label">Avg. Speed</span>
+                            <span class="op-metric-value excellent">1.2d</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="op-projects">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Status</th>
+                                <th>Assigned</th>
+                                <th>Turnaround Timeline</th>
+                                <th>Completed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="project-name">
+                                        <div class="project-icon"><i class="ph ph-chart-pie-slice"></i></div>
+                                        Q3 Financial Data Pipeline
+                                    </div>
+                                </td>
+                                <td><span class="status-pill status-done"><i class="ph-fill ph-check-circle"></i> Done</span></td>
+                                <td><div class="time-cell"><span class="time-value">Oct 1</span></div></td>
+                                <td>
+                                    <div class="time-cell">
+                                        <div style="display:flex; justify-content:space-between;">
+                                            <span class="time-label">Due: Oct 5</span>
+                                            <span class="time-label" style="color:var(--success)">Finished in 3d</span>
+                                        </div>
+                                        <div class="duration-container"><div class="duration-fill done" style="width: 100%;"></div></div>
+                                    </div>
+                                </td>
+                                <td><div class="time-cell"><span class="time-value">Oct 4</span></div></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="project-name">
+                                        <div class="project-icon"><i class="ph ph-users-three"></i></div>
+                                        Customer Churn Prediction Model
+                                    </div>
+                                </td>
+                                <td><span class="status-pill status-progress"><i class="ph-fill ph-spinner-gap"></i> In Progress</span></td>
+                                <td><div class="time-cell"><span class="time-value">Oct 10</span></div></td>
+                                <td>
+                                    <div class="time-cell">
+                                        <div style="display:flex; justify-content:space-between;">
+                                            <span class="time-label">Due: Oct 18</span>
+                                            <span class="time-label">6 days remaining</span>
+                                        </div>
+                                        <div class="duration-container"><div class="duration-fill" style="width: 25%;"></div></div>
+                                    </div>
+                                </td>
+                                <td><div class="time-cell"><span class="time-value pending">-</span></div></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="project-name">
+                                        <div class="project-icon"><i class="ph ph-plugs-connected"></i></div>
+                                        Stripe API Re-sync
+                                    </div>
+                                </td>
+                                <td><span class="status-pill status-not-started"><i class="ph-fill ph-hourglass-high"></i> Not Started</span></td>
+                                <td><div class="time-cell"><span class="time-value">Oct 15</span></div></td>
+                                <td>
+                                    <div class="time-cell">
+                                        <div style="display:flex; justify-content:space-between;">
+                                            <span class="time-label">Due: Oct 20</span>
+                                            <span class="time-label">Not initiated</span>
+                                        </div>
+                                        <div class="duration-container"><div class="duration-fill" style="width: 0%;"></div></div>
+                                    </div>
+                                </td>
+                                <td><div class="time-cell"><span class="time-value pending">-</span></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Operator 2 -->
+            <div class="operator-card glass-panel">
+                <div class="op-header">
+                    <div class="op-profile">
+                        <div class="op-avatar">
+                            <i class="ph ph-headset"></i>
+                            <div class="op-status-dot busy"></div>
+                        </div>
+                        <div class="op-info">
+                            <h3 class="font-head">Ariel v4</h3>
+                            <div class="op-role">Customer Experience Triage</div>
+                            <div class="op-tools">
+                                <span class="tool-badge"><i class="ph ph-magic-wand"></i> GPT-4</span>
+                                <span class="tool-badge"><i class="ph ph-envelope-simple"></i> Zendesk Mail</span>
+                                <span class="tool-badge"><i class="ph ph-books"></i> Internal KB</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="op-metrics">
+                        <div class="op-metric">
+                            <span class="op-metric-label">Completion Rate</span>
+                            <span class="op-metric-value good">91%</span>
+                        </div>
+                        <div class="op-metric">
+                            <span class="op-metric-label">Avg. Speed</span>
+                            <span class="op-metric-value fair">3.8d</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="op-projects">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Status</th>
+                                <th>Assigned</th>
+                                <th>Turnaround Timeline</th>
+                                <th>Completed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="project-name">
+                                        <div class="project-icon"><i class="ph ph-ticket"></i></div>
+                                        Fall Campaign Query Resolution
+                                    </div>
+                                </td>
+                                <td><span class="status-pill status-progress"><i class="ph-fill ph-spinner-gap"></i> In Progress</span></td>
+                                <td><div class="time-cell"><span class="time-value">Oct 8</span></div></td>
+                                <td>
+                                    <div class="time-cell">
+                                        <div style="display:flex; justify-content:space-between;">
+                                            <span class="time-label">Due: Oct 12</span>
+                                            <span class="time-label overdue">High Volume (At Risk)</span>
+                                        </div>
+                                        <div class="duration-container"><div class="duration-fill" style="width: 85%; background:var(--warning);"></div></div>
+                                    </div>
+                                </td>
+                                <td><div class="time-cell"><span class="time-value pending">-</span></div></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="project-name">
+                                        <div class="project-icon"><i class="ph ph-receipt"></i></div>
+                                        Refund Processing Backlog
+                                    </div>
+                                </td>
+                                <td><span class="status-pill status-done"><i class="ph-fill ph-check-circle"></i> Done</span></td>
+                                <td><div class="time-cell"><span class="time-value">Oct 2</span></div></td>
+                                <td>
+                                    <div class="time-cell">
+                                        <div style="display:flex; justify-content:space-between;">
+                                            <span class="time-label">Due: Oct 7</span>
+                                            <span class="time-label" style="color:var(--success)">Finished in 4d</span>
+                                        </div>
+                                        <div class="duration-container"><div class="duration-fill done" style="width: 100%;"></div></div>
+                                    </div>
+                                </td>
+                                <td><div class="time-cell"><span class="time-value">Oct 6</span></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Operator 3 -->
+            <div class="operator-card glass-panel">
+                <div class="op-header">
+                    <div class="op-profile">
+                        <div class="op-avatar">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <div class="op-status-dot"></div>
+                        </div>
+                        <div class="op-info">
+                            <h3 class="font-head">Omni-Search</h3>
+                            <div class="op-role">Deep Web Research & Synthesis</div>
+                            <div class="op-tools">
+                                <span class="tool-badge"><i class="ph ph-globe"></i> Perplexity Pro</span>
+                                <span class="tool-badge"><i class="ph ph-code"></i> SerpAPI</span>
+                                <span class="tool-badge"><i class="ph ph-file-text"></i> PDF Parser</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="op-metrics">
+                        <div class="op-metric">
+                            <span class="op-metric-label">Completion Rate</span>
+                            <span class="op-metric-value good">89%</span>
+                        </div>
+                        <div class="op-metric">
+                            <span class="op-metric-label">Avg. Speed</span>
+                            <span class="op-metric-value excellent">2.1d</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="op-projects">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Status</th>
+                                <th>Assigned</th>
+                                <th>Turnaround Timeline</th>
+                                <th>Completed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="project-name">
+                                        <div class="project-icon"><i class="ph ph-buildings"></i></div>
+                                        Competitor Feature Analysis Q4
+                                    </div>
+                                </td>
+                                <td><span class="status-pill status-done"><i class="ph-fill ph-check-circle"></i> Done</span></td>
+                                <td><div class="time-cell"><span class="time-value">Sep 25</span></div></td>
+                                <td>
+                                    <div class="time-cell">
+                                        <div style="display:flex; justify-content:space-between;">
+                                            <span class="time-label">Due: Oct 2</span>
+                                            <span class="time-label" style="color:var(--success)">Finished in 5d</span>
+                                        </div>
+                                        <div class="duration-container"><div class="duration-fill done" style="width: 100%;"></div></div>
+                                    </div>
+                                </td>
+                                <td><div class="time-cell"><span class="time-value">Sep 30</span></div></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="project-name">
+                                        <div class="project-icon"><i class="ph ph-stack"></i></div>
+                                        Tech Stack Evaluation Report
+                                    </div>
+                                </td>
+                                <td><span class="status-pill status-progress"><i class="ph-fill ph-spinner-gap"></i> In Progress</span></td>
+                                <td><div class="time-cell"><span class="time-value">Oct 5</span></div></td>
+                                <td>
+                                    <div class="time-cell">
+                                        <div style="display:flex; justify-content:space-between;">
+                                            <span class="time-label">Due: Oct 20</span>
+                                            <span class="time-label">On Track</span>
+                                        </div>
+                                        <div class="duration-container"><div class="duration-fill" style="width: 45%;"></div></div>
+                                    </div>
+                                </td>
+                                <td><div class="time-cell"><span class="time-value pending">-</span></div></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="project-name">
+                                        <div class="project-icon"><i class="ph ph-trend-up"></i></div>
+                                        AI Agent Market Trends 2026
+                                    </div>
+                                </td>
+                                <td><span class="status-pill status-not-started"><i class="ph-fill ph-hourglass-high"></i> Not Started</span></td>
+                                <td><div class="time-cell"><span class="time-value">Oct 15</span></div></td>
+                                <td>
+                                    <div class="time-cell">
+                                        <div style="display:flex; justify-content:space-between;">
+                                            <span class="time-label">Due: Oct 30</span>
+                                            <span class="time-label">Awaiting Trigger</span>
+                                        </div>
+                                        <div class="duration-container"><div class="duration-fill" style="width: 0%;"></div></div>
+                                    </div>
+                                </td>
+                                <td><div class="time-cell"><span class="time-value pending">-</span></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
